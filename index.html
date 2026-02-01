@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Question très importante 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 50px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      font-size: 2em;
+      color: #ff4d6d;
+      text-shadow: 2px 2px #fff;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin: 15px;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #adb5bd;
+      color: white;
+      position: absolute;
+    }
+
+    /* Pluie de canards */
+    .duck {
+      position: absolute;
+      font-size: 24px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(100vh);}
+      100% {transform: translateY(-10vh);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Veux-tu être ma Valentine meme si chui pas la 14 février ? 💖</h1>
+    <button id="yes" onclick="yesClicked()">Oui 💕</button>
+    <button id="no">Non 😅</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    // Bouton Non qui fuit
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Bouton Oui cliqué
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1 style="font-size: 3em; text-align: center; margin-top: 30vh;">
+          OK 🦆🦆🦆🦆🦆🦆🦆🦆🦆🦆🦆🦆🦆
+        </h1>
+      `;
+      spawnDucks(30);
+    }
+
+    // Fonction pour générer des canards qui tombent
+    function spawnDucks(count) {
+      for(let i=0; i<count; i++){
+        const duck = document.createElement('div');
+        duck.classList.add('duck');
+        duck.style.left = Math.random() * window.innerWidth + 'px';
+        duck.style.fontSize = (20 + Math.random()*30) + 'px';
+        duck.innerText = '🦆';
+        document.body.appendChild(duck);
+      }
+    }
+  </script>
+
+</body>
+</html>
